@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Year Together ❤️</title>
+<style>
+    /* --- General Reset --- */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+    body { background: linear-gradient(135deg, #ffe6e6, #fff0f5); color:#333; scroll-behavior:smooth; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor:pointer; }
+
+    /* --- Landing Page --- */
+    #landing { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; }
+    #landing h1 { font-size:2.8rem; color:#ff4d6d; animation: fadeInDown 1s ease forwards; opacity:0; }
+    #landing p { margin-top:10px; font-size:1.2rem; animation: fadeInUp 1s 0.5s ease forwards; opacity:0; }
+    #startBtn { margin-top:30px; padding:15px 30px; background:#ff4d6d; color:#fff; border:none; border-radius:25px; font-size:1.1rem; transition: transform 0.2s; animation: fadeInUp 1s 1s ease forwards; opacity:0; }
+    #startBtn:hover { transform: scale(1.1); }
+
+    /* --- Animations --- */
+    @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+    /* --- Timeline Section --- */
+    #timeline { padding:50px 10%; }
+    .milestone { margin-bottom:50px; background: rgba(255,255,255,0.8); border-radius:15px; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .milestone:hover { transform: translateY(-5px); }
+    .milestone h2 { font-size:2rem; color:#ff4d6d; margin-bottom:10px; cursor:pointer; }
+    .milestone p { margin-bottom:15px; display:none; transition: max-height 0.5s ease, opacity 0.5s ease; }
+    .milestone.open p { display:block; opacity:1; }
+
+    /* --- Image Gallery --- */
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(100px,1fr)); gap:10px; }
+    .gallery img { width:100%; border-radius:10px; cursor:pointer; transition: transform 0.3s; }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* --- Letters Section --- */
+    #letters { padding:50px 10%; background:#fff0f5; }
+    .letter-card { background: #ffe6f0; padding:20px; border-radius:15px; margin-bottom:20px; box-shadow:0 3px 10px rgba(0,0,0,0.1); transition: transform 0.3s; cursor:pointer; }
+    .letter-card:hover { transform: translateY(-5px); }
+    .letter-content { display:none; margin-top:10px; }
+    .letter-card.open .letter-content { display:block; animation: fadeInUp 0.5s ease forwards; }
+
+    /* --- Lightbox --- */
+    #lightbox { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:none; justify-content:center; align-items:center; z-index:999; }
+    #lightbox img { max-width:90%; max-height:80%; border-radius:15px; }
+
+    /* --- Footer --- */
+    footer { text-align:center; padding:20px; font-size:0.9rem; color:#555; }
+
+    /* --- Media Queries --- */
+    @media(max-width:768px) {
+        #landing h1 { font-size:2rem; }
+        #landing p { font-size:1rem; }
+        .milestone h2 { font-size:1.5rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<section id="landing">
+    <h1>Happy 1-Year Anniversary, my love❤️</h1>
+    <p>A journey through our year together, from the day we met to today.
+        can you believe babe?? it has been 365 days since i said hi to you.<br>
+        tap on the button below to see our wonderful memories
+    </p>
+    <button id="startBtn">Start the Journey</button>
+</section>
+
+<!-- Timeline Section -->
+<section id="timeline"></section>
+
+<!-- Letters Section -->
+<section id="letters">
+    <h2 style="text-align:center; color:#ff4d6d; margin-bottom:30px;">Messages for You 💌</h2>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox"><img src="" alt="Lightbox"></div>
+
+<!-- Footer -->
+<footer>Made with ❤️ by KIDUS for METTY</footer>
+
+<script>
+ 
+/* --- Sample JS Arrays --- */
+const milestones = [
+    {
+        title: "Our first date",
+        date: "2024-11-27",
+        description: "This was the day that i saw you for the first time in my life. and the day i missed a step, i know the date says 27 but that is because it was the day i took you out on a real date. (the first one was a disaster). our first date was november 21/2024. the day i saw you standing wearing a black jacket, jeans pants and nike airforce shoes with earpods in your ear.it was also the day i forgot how to walk and missed a step too. ANYWAYS it was the day that i met you for the first time in my life, and i will always love thay day, but i love you more",
+        images: [
+            "dates/realshy.jpg",
+            "dates/boatride.jpg"
+        ]
+    },
+    {
+        title: "Valentine's Day",
+        date: "2025-02-14",
+        description: "it was Our first Valentine together, but i have a question for you. what was the name of thr movie that we watched at the cinema??? it was the day you looked brighter than the sun herself. you blushed whenever i stared at you. and didn't trust me when i said you looked really beautiful. what made that day even more unforgettable was the gifts we prepared for each other. a brazil Jersey and a manchester united jersey. you knew exactly what i wanted and gave me on one of the most special days of my life. i love you babe. and i am sure we are going to celebrate countless valentines together",
+        images: [
+            "dates/gift.jpg",
+            "dates/cinema.jpg"
+        ]
+    },
+    {
+        title: "6-Month Anniversary",
+        date: "2025-05-01",
+        description: "Half a year of amazing memories, the year went so fast, it felt like it was only 2 or 3 months but somehow 6 months have passed. 6 months is not a short time babe. it means 180 days. from (Nov1-2024 - May1-2025) time flies, on this day something good and something funny happened, remember the gym incident where i almost laughed infront of another person when i heard the price? it was this day, also we had a nice little ice cream time but the greatest thing that happened on that day was that i put a ring in your finger. it might be fake or as i said it was not engagement but starting from that point my heart has been tied to yours for life. and it made me love you even more ",
+        images: [
+            "dates/chatbg.jpg",
+            "dates/cutie.jpg"
+        ]
+    },
+    {
+        title: "Other Special Moments",
+        date: "2025-08-20",
+        description: "we have so many memories together... dates, boat rides, lake sunsets, cake events, sleepovers etc... every memory added to each other and made my life way happier than i thought i ever would be.those memories exist in both addis ababa and hawassa. we were not afraid of anything. so we went to the richest neighbourhood in the city just ti eat cakes and attend an event saw on tiktok. well, i can definitely say that this is what happens when you make your partnet your best friend        ",
+        images: [
+            "dates/lake.jpg",
+            "dates/boat.jpg",
+            "dates/cake.jpg",
+            "dates/nightout.jpg"
+        ]
+    }
+];
+
+const letters = [
+    { title:"Letter 1, A different life", content:"Hey you, sometimes I stop and think about how different life feels with you in it. The small things, my mornings, my late night thoughts, even how I see the world. everything feels better now. You’ve quietly made me better in ways you probably don’t even realize. University, distance, all that noise fades when I talk to you. You turned what could’ve been regular days into something special. You remind me what peace feels like and what it means to love without forcing it. You didn’t just walk into my life, you helped me walk back to myself." },
+    { title:"Letter 2, A balanced life", content:"My love, there’s something rare about how you make everything feel balanced. You don’t even try, it just happens. When things get too fast, you slow me down. When my thoughts go all over the place, you steady me without saying much. You’ve been my reason to smile during long classes, my motivation when I’m drained, and the person I can always count on. You make me want to handle life more gently, with more patience. Thank you for being my calm and my laughter. You really are the best part of my story." },
+    { title:"Letter 3, The bad first date", content:"Hey love, I still remember our first date like it was yesterday. I made you walk a long road that day, and honestly, I still laugh at how unplanned it was. You didn’t complain, though. You just smiled and went along with me, even when I knew you were tired. That’s one of the first times I realized how patient and genuine you are. I knew I owed you something better, so a week later when we went for that boat ride, it felt like the perfect way to make up for it. I remember watching you smile and thinking, “yeah, this is how it should’ve been from the start.” I’ll always remember both days. one for how clueless I was, and the other for how right it felt to make it up to you" }
+];
+
+/* --- Render Timeline --- */
+const timelineSection = document.getElementById("timeline");
+
+milestones.forEach(m => {
+    const card = document.createElement("div");
+    card.className = "milestone";
+    card.innerHTML = `
+        <h2>${m.title} <span style="font-size:0.9rem; color:#555;">(${m.date})</span></h2>
+        <p>${m.description}</p>
+        <div class="gallery">${m.images.map(img=>`<img src="${img}" alt="">`).join('')}</div>
+    `;
+    timelineSection.appendChild(card);
+
+    // Expand description on title click
+    const title = card.querySelector("h2");
+    const desc = card.querySelector("p");
+    title.addEventListener("click", () => {
+        card.classList.toggle("open");
+    });
+});
+
+/* --- Render Letters --- */
+const lettersSection = document.getElementById("letters");
+letters.forEach(l => {
+    const card = document.createElement("div");
+    card.className = "letter-card";
+    card.innerHTML = `<h3>${l.title}</h3><div class="letter-content"><p>${l.content}</p></div>`;
+    lettersSection.appendChild(card);
+
+    card.addEventListener("click", () => {
+        card.classList.toggle("open");
+    });
+});
+
+/* --- Lightbox Functionality --- */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+
+document.querySelectorAll(".gallery img").forEach(img=>{
+    img.addEventListener("click", ()=>{
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+    });
+});
+
+lightbox.addEventListener("click", ()=>{
+    lightbox.style.display = "none";
+});
+
+/* --- Landing Button --- */
+document.getElementById("startBtn").addEventListener("click", () => {
+    document.getElementById("timeline").scrollIntoView({behavior:'smooth'});
+});
+
+</script>
+<!-- Add this inside <body> before the closing tag -->
+<div id="popup">
+  <p>Hey babe 💕 just a small tip — tap on the section titles to expand and read the messages I wrote for you!</p>
+  <button id="closePopup">Got it ❤️</button>
+</div>
+
+<style>
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff0f5;
+  border: 2px solid #ff4d6d;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 1000;
+  width: 80%;
+  max-width: 350px;
+  animation: fadeIn 0.5s ease forwards;
+}
+#popup p {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+#popup button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+</style>
+
+<script>
+const popup = document.getElementById("popup");
+const closeBtn = document.getElementById("closePopup");
+closeBtn.addEventListener("click", () => popup.style.display = "none");
+</script>
+</body>
+</html>
